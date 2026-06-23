@@ -1,0 +1,163 @@
+@use "../../mixin/mixin.scss" as *;
+@use "../../1-main/variables.scss" as *;
+.team {
+  margin: 128px 0;
+  &__inner {
+    &-title {
+      max-width: 584px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    &-row {
+      display: flex;
+      justify-content: space-between;
+      max-width: 994px;
+      margin: 0 auto;
+    }
+    h2 {
+      margin-bottom: 24px;
+    }
+  }
+  &Item {
+    padding: 24px;
+    background: linear-gradient(
+      180deg,
+      rgba(46, 87, 153, 0) 0%,
+      rgba(46, 87, 153, 0.1) 100%
+    );
+    border-radius: 24px;
+    border: 1px solid #c7dbec;
+    width: calc(50% - 12px);
+    max-width: 485px;
+    &__profile {
+      display: flex;
+      align-items: center;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(46, 87, 153, 0.2);
+    }
+    &__avatar {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-right: 16px;
+      img {
+        @include fullImage;
+      }
+    }
+    &__name {
+      flex: 1;
+      h4 {
+        font-family: $titleFont;
+        font-weight: 600;
+        color: $black2;
+        margin-bottom: 4px;
+        text-transform: unset;
+      }
+      p {
+        color: #525252;
+      }
+    }
+    &__info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    &__link {
+      width: calc(50% - 10px);
+      max-width: 206px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+      color: $primary;
+      margin-bottom: 2px;
+      &:last-child {
+        margin: 0;
+      }
+      &:hover {
+        opacity: 1;
+        color: $primary-light;
+        span {
+          border-color: $primary-light;
+        }
+      }
+      span {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 12px;
+        border: 1px solid $primary;
+        transition: 0.3s ease;
+        border-radius: 50%;
+        svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
+      &-text {
+        flex: 1;
+      }
+      h6 {
+        font-family: $mainFont;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 150%;
+      }
+      p {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 150%;
+      }
+    }
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .team {
+    margin: 112px 0;
+  }
+}
+// 930px
+@include md-lg {
+  .team {
+    margin: 96px 0;
+    &__inner {
+      &-row {
+        flex-direction: column;
+      }
+    }
+    &Item {
+      width: 100%;
+      max-width: unset;
+      margin-bottom: 24px;
+      &:last-child {
+        margin: 0;
+      }
+      &__link {
+        max-width: unset;
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .team {
+    &Item {
+      &__info {
+        flex-direction: column;
+      }
+      &__link {
+        width: 100%;
+        margin-bottom: 24px;
+        &:last-child {
+          margin: 0;
+        }
+      }
+    }
+  }
+}
